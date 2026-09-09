@@ -98,7 +98,7 @@ export default defineNuxtConfig({
   },
 
   site: {
-    url: "https://kalenmichael.com", // Replace with your actual domain
+    url: "https://consulting.kalenmichael.com",
     name: "Digital Solutions Hub",
     trailingSlash: true,
   },

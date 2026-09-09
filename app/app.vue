@@ -8,6 +8,13 @@ const config = useRuntimeConfig();
 //      @click="isCalendlyOpen = true"
 const isCalendlyOpen = useState("calendly-modal", () => false);
 
+// Cookie consent
+const { initConsent, openPreferences } = useCookieConsent();
+
+onMounted(() => {
+  initConsent();
+});
+
 // This computed property updates whenever the route changes
 const canonicalUrl = computed(() => {
   // For the home page, use base URL without trailing slash
@@ -28,19 +35,19 @@ useHead({
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "Digital Solutions Hub",
-          url: "https://kalenmichael.com",
+          url: "https://consulting.kalenmichael.com",
         },
         {
           "@context": "https://schema.org",
           "@type": "ProfessionalService",
           name: "Digital Solutions Hub",
-          image: "https://kalenmichael.com/images/km-logo-grey.svg",
+          image: "https://consulting.kalenmichael.com/images/km-logo-grey.svg",
           sameAs: [
             "https://www.linkedin.com/in/kalenmichael/",
             "https://github.com/kalenmike",
           ],
-          "@id": "https://kalenmichael.com",
-          url: "https://kalenmichael.com",
+          "@id": "https://consulting.kalenmichael.com",
+          url: "https://consulting.kalenmichael.com",
           knowsAbout: [
             "Digital Transformation",
             "SEO Consulting",
@@ -56,7 +63,7 @@ useHead({
 const title = "Digital Solutions Hub | Kalen Michael";
 const description =
   "Helping businesses and individuals bring their digital ideas to life";
-const siteUrl = "https://kalenmichael.com";
+const siteUrl = config.public.siteUrl;
 
 useSeoMeta({
   title,
@@ -147,8 +154,10 @@ const showGrain = false;
 </script>
 
 <template>
-  <UApp>
+    <UApp>
     <Calendly v-model:open="isCalendlyOpen" />
+    <CookiePreferences />
+    <CookieBar />
     <BackToTop />
 
     <div v-if="showGrain" class="fixed min-h-screen">
@@ -324,6 +333,15 @@ const showGrain = false;
             <br />
             © 2006 - {{ new Date().getFullYear() }}
           </p>
+          <UButton
+            variant="link"
+            color="neutral"
+            size="sm"
+            class="mt-2"
+            @click="openPreferences"
+          >
+            Cookie Preferences
+          </UButton>
         </div>
       </template>
     </UFooter>
