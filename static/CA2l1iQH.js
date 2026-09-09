@@ -1,0 +1,1 @@
+import{E as t,o as c,c as l,H as n,y as p,I as s}from"./jlypEEZy.js";const u={base:"border-t border-default my-12"},f={__name:"ProseHr",props:{class:{type:null,required:!1}},setup(e){const a=e,o=t(),r=p(()=>s({extend:s(u),...o.ui?.prose?.hr||{}}));return(m,i)=>(c(),l("hr",{class:n(r.value({class:a.class}))},null,2))}};export{f as default};

@@ -1,0 +1,1 @@
+import{E as c,o as n,c as l,G as p,H as m,y as u,I as s}from"./jlypEEZy.js";const i={base:""},_={__name:"ProseEm",props:{class:{type:String,required:!1}},setup(e){const a=e,o=c(),t=u(()=>s({extend:s(i),...o.ui?.prose?.em||{}}));return(r,f)=>(n(),l("em",{class:m(t.value({class:a.class}))},[p(r.$slots,"default")],2))}};export{_ as default};
